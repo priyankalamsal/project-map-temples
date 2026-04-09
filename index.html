@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chennai Temples and Mumbai Tourism Weather Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Marcellus&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy panel">
+          <p class="panel__eyebrow">College Project Demo</p>
+          <h1>Chennai Temples and Mumbai Tourism Weather Map</h1>
+          <p class="hero__text">
+            Explore important places in Chennai and Mumbai, see live
+            temperature for each place, and watch weather effects react to real
+            cloud, rain, fog, and storm conditions.
+          </p>
+        </div>
+
+        <section class="panel hero-weather" aria-labelledby="spotlight-name">
+          <div class="hero-weather__content">
+            <div class="hero-weather__copy">
+              <p class="panel__eyebrow">Live Place Weather</p>
+              <h2 id="spotlight-name">Loading selected place</h2>
+              <p class="hero-weather__subtitle" id="spotlight-subtitle">
+                Preparing the live weather scene.
+              </p>
+              <p class="hero-weather__status" id="spotlight-status">
+                Fetching current temperature and conditions.
+              </p>
+            </div>
+
+            <div class="spotlight-metrics" id="spotlight-metrics"></div>
+          </div>
+
+          <div class="hero-weather__stage">
+            <div class="weather-stage" id="weather-stage" aria-live="polite">
+              <div class="wx-loading wx-loading--large">
+                <span class="wx-spinner"></span>
+                Loading weather stage...
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main class="layout">
+        <section class="panel map-panel">
+          <div class="panel__header panel__header--stack">
+            <div>
+              <p class="panel__eyebrow">Map View</p>
+              <h2>Location Map</h2>
+              <p class="panel__text">
+                Click any marker or location card to focus the map and update
+                the live weather scene for that place.
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="map"
+            class="map-canvas"
+            aria-label="Interactive Chennai and Mumbai map"
+          ></div>
+        </section>
+
+        <aside class="panel list-panel">
+          <div class="panel__header panel__header--stack">
+            <div>
+              <p class="panel__eyebrow">Location List</p>
+              <h2>Quick Navigation</h2>
+              <p class="panel__text">
+                Each place shows live temperature. Select one to zoom in and
+                see the animated cloud, rain, fog, or storm effect.
+              </p>
+            </div>
+          </div>
+
+          <ul class="temple-list" id="temple-list" aria-live="polite"></ul>
+        </aside>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
